@@ -1,19 +1,19 @@
-// 1. Daftar harga layanan utama (angka perkiraan awal, bebas diubah kapan saja)
+// 1. Katalog layanan utama beserta tarif dasar per satuan
 const LAYANAN_CEPAT = [
-  { id: "fc-hp", nama: "Fotokopi H/P (1 sisi)", harga: 300 },
-  { id: "fc-bb", nama: "Fotokopi Bolak-Balik", harga: 500 },
-  { id: "print-hp", nama: "Print Hitam Putih", harga: 500 },
-  { id: "print-warna", nama: "Print Warna", harga: 1500 },
-  { id: "print-full", nama: "Print Full Warna", harga: 3000 },
-  { id: "jilid-lakban", nama: "Jilid Lakban", harga: 5000 },
-  { id: "jilid-spiral", nama: "Jilid Spiral", harga: 15000 },
-  { id: "laminating", nama: "Laminating", harga: 4000 },
+  { id: "fc-hp", nama: "Fotokopi H/P (1 Sisi)", harga: 300, satuan: "lembar" },
+  { id: "fc-bb", nama: "Fotokopi Bolak-Balik", harga: 500, satuan: "lembar" },
+  { id: "print-hp", nama: "Print Hitam Putih", harga: 500, satuan: "lembar" },
+  { id: "print-warna", nama: "Print Warna", harga: 1500, satuan: "lembar" },
+  { id: "print-full", nama: "Print Full Warna", harga: 3000, satuan: "lembar" },
+  { id: "jilid-lakban", nama: "Jilid Lakban", harga: 5000, satuan: "jilid" },
+  { id: "jilid-spiral", nama: "Jilid Spiral", harga: 15000, satuan: "jilid" },
+  { id: "laminating", nama: "Laminating", harga: 4000, satuan: "lembar" },
 ];
 
-// 2. Penyimpanan sementara daftar belanja di nota saat ini
+// 2. State daftar item pada transaksi yang sedang berjalan
 let daftarNota = [];
 
-// 3. Mengambil elemen penting dari HTML supaya bisa diatur oleh JavaScript
+// 3. Referensi elemen HTML utama
 const wadahTombolCepat = document.getElementById("daftar-tombol-cepat");
 const formManual = document.getElementById("form-manual");
 const inputNama = document.getElementById("input-nama");
@@ -23,18 +23,19 @@ const pesanError = document.getElementById("pesan-error");
 
 const daftarNotaEl = document.getElementById("daftar-nota");
 const notaKosongEl = document.getElementById("nota-kosong");
+const jumlahItemBadgeEl = document.getElementById("jumlah-item-badge");
 const totalBayarEl = document.getElementById("total-bayar");
 const inputUangBayar = document.getElementById("input-uang-bayar");
 const infoKembalianEl = document.getElementById("info-kembalian");
 const btnReset = document.getElementById("btn-reset");
 const tombolPecahanList = document.querySelectorAll(".btn-pecahan");
 
-// Helper untuk mengubah angka biasa (misal 15000) menjadi "Rp 15.000"
+// Mengubah angka numerik menjadi format mata uang Rupiah (misal: Rp 15.000)
 function formatRupiah(angka) {
   return "Rp " + Number(angka).toLocaleString("id-ID");
 }
 
-// Menghitung total tagihan seluruh item di nota
+// Menghitung total tagihan seluruh item pada transaksi aktif
 function hitungTotalNota() {
   let total = 0;
   for (const item of daftarNota) {
@@ -43,7 +44,7 @@ function hitungTotalNota() {
   return total;
 }
 
-// Menampilkan 8 tombol layanan cepat ke layar
+// Menampilkan tombol katalog layanan cepat ke layar
 function renderTombolCepat() {
   wadahTombolCepat.innerHTML = "";
 
@@ -58,7 +59,7 @@ function renderTombolCepat() {
 
     const teksHarga = document.createElement("span");
     teksHarga.className = "harga";
-    teksHarga.textContent = formatRupiah(layanan.harga);
+    teksHarga.textContent = formatRupiah(layanan.harga) + " / " + layanan.satuan;
 
     tombol.appendChild(teksNama);
     tombol.appendChild(teksHarga);
@@ -71,10 +72,14 @@ function renderTombolCepat() {
   }
 }
 
-// Menambah item ke nota (jika barang & harganya sudah ada, cukup tambah jumlahnya)
+// Menambahkan item ke transaksi (jika item & harga identik sudah ada, kuantitas ditambahkan)
 function tambahKeNota(itemBaru, jumlahTambah) {
+  const satuan = itemBaru.satuan || "item";
   const indeksAda = daftarNota.findIndex(
-    (item) => item.nama === itemBaru.nama && item.harga === itemBaru.harga
+    (item) =>
+      item.nama === itemBaru.nama &&
+      item.harga === itemBaru.harga &&
+      item.satuan === satuan
   );
 
   if (indeksAda !== -1) {
@@ -83,6 +88,7 @@ function tambahKeNota(itemBaru, jumlahTambah) {
     daftarNota.push({
       nama: itemBaru.nama,
       harga: itemBaru.harga,
+      satuan: satuan,
       jumlah: jumlahTambah,
     });
   }
@@ -90,21 +96,18 @@ function tambahKeNota(itemBaru, jumlahTambah) {
   renderNota();
 }
 
-// Menggambar ulang isi nota di sebelah kanan
+// Merender ulang rincian transaksi pada panel kanan
 function renderNota() {
   daftarNotaEl.innerHTML = "";
+  jumlahItemBadgeEl.textContent = daftarNota.length + " item";
 
-  if (daftarNota.length === 0) {
-    notaKosongEl.hidden = false;
-  } else {
-    notaKosongEl.hidden = true;
-  }
+  notaKosongEl.hidden = daftarNota.length > 0;
 
   daftarNota.forEach(function (item, index) {
     const baris = document.createElement("li");
     baris.className = "item-nota";
 
-    // Bagian atas baris: nama barang + tombol hapus
+    // Baris atas: nama produk, tarif satuan, dan tombol hapus
     const bagianAtas = document.createElement("div");
     bagianAtas.className = "item-nota-atas";
 
@@ -115,7 +118,7 @@ function renderNota() {
 
     const satuanEl = document.createElement("div");
     satuanEl.className = "item-nota-satuan";
-    satuanEl.textContent = formatRupiah(item.harga) + " / satuan";
+    satuanEl.textContent = formatRupiah(item.harga) + " / " + item.satuan;
 
     infoKiri.appendChild(namaEl);
     infoKiri.appendChild(satuanEl);
@@ -124,6 +127,7 @@ function renderNota() {
     btnHapus.type = "button";
     btnHapus.className = "btn-hapus";
     btnHapus.title = "Hapus item";
+    btnHapus.setAttribute("aria-label", "Hapus " + item.nama);
     btnHapus.textContent = "×";
     btnHapus.addEventListener("click", function () {
       daftarNota.splice(index, 1);
@@ -133,7 +137,7 @@ function renderNota() {
     bagianAtas.appendChild(infoKiri);
     bagianAtas.appendChild(btnHapus);
 
-    // Bagian bawah baris: tombol -, kotak ketik jumlah, tombol +, dan subtotal
+    // Baris bawah: kontrol kuantitas dan subtotal baris
     const bagianBawah = document.createElement("div");
     bagianBawah.className = "item-nota-bawah";
 
@@ -175,7 +179,7 @@ function renderNota() {
       renderNota();
     });
 
-    // Saat angka diketik langsung (misal 120 lembar), ubah subtotal tanpa mengganggu ketikan
+    // Memperbarui subtotal langsung saat kuantitas diketik tanpa memutus fokus input
     inputQty.addEventListener("input", function () {
       const angka = parseInt(inputQty.value, 10);
       if (!Number.isNaN(angka) && angka >= 1) {
@@ -185,7 +189,7 @@ function renderNota() {
       }
     });
 
-    // Jika kotak dikosongkan lalu ditinggal, kembalikan minimal ke 1
+    // Menjaga kuantitas minimal 1 apabila input ditinggalkan dalam keadaan kosong/tidak valid
     inputQty.addEventListener("blur", function () {
       const angka = parseInt(inputQty.value, 10);
       if (Number.isNaN(angka) || angka < 1) {
@@ -211,28 +215,28 @@ function renderNota() {
   updateRingkasanPembayaran();
 }
 
-// Memperbarui angka Total Bayar dan status Kembalian
+// Memperbarui total tagihan dan status kembalian pembayaran
 function updateRingkasanPembayaran() {
   const total = hitungTotalNota();
   totalBayarEl.textContent = formatRupiah(total);
 
   if (total === 0) {
     infoKembalianEl.className = "info-kembalian netral";
-    infoKembalianEl.textContent = "Belum ada item di nota.";
+    infoKembalianEl.textContent = "Tambahkan layanan atau item untuk memulai perhitungan.";
     return;
   }
 
   const teksUang = inputUangBayar.value.trim();
   if (teksUang === "") {
     infoKembalianEl.className = "info-kembalian netral";
-    infoKembalianEl.textContent = "Masukkan uang diterima untuk hitung kembalian.";
+    infoKembalianEl.textContent = "Masukkan nominal pembayaran untuk menghitung kembalian.";
     return;
   }
 
   const uangBayar = Number(teksUang);
   if (Number.isNaN(uangBayar) || uangBayar < 0) {
     infoKembalianEl.className = "info-kembalian kurang";
-    infoKembalianEl.textContent = "Nominal uang tidak valid.";
+    infoKembalianEl.textContent = "Nominal pembayaran tidak valid.";
     return;
   }
 
@@ -242,26 +246,26 @@ function updateRingkasanPembayaran() {
     infoKembalianEl.textContent = "Kembalian: " + formatRupiah(selisih);
   } else {
     infoKembalianEl.className = "info-kembalian kurang";
-    infoKembalianEl.textContent = "Uang masih kurang: " + formatRupiah(Math.abs(selisih));
+    infoKembalianEl.textContent = "Kekurangan Bayar: " + formatRupiah(Math.abs(selisih));
   }
 }
 
-// Menangani form "Tambah Item Manual / ATK"
+// Menangani penambahan item manual / produk ATK
 formManual.addEventListener("submit", function (event) {
-  event.preventDefault(); // Mencegah halaman reload saat form dikirim
+  event.preventDefault();
 
-  const nama = inputNama.value.trim() || "Item ATK / Lainnya";
+  const nama = inputNama.value.trim() || "Produk ATK / Lainnya";
   const harga = Number(inputHarga.value);
   const jumlah = parseInt(inputJumlah.value, 10);
 
   if (Number.isNaN(harga) || harga <= 0 || Number.isNaN(jumlah) || jumlah < 1) {
-    pesanError.textContent = "Pastikan harga lebih dari 0 dan jumlah minimal 1.";
+    pesanError.textContent = "Pastikan harga satuan lebih dari 0 dan kuantitas minimal 1.";
     pesanError.hidden = false;
     return;
   }
 
   pesanError.hidden = true;
-  tambahKeNota({ nama: nama, harga: harga }, jumlah);
+  tambahKeNota({ nama: nama, harga: harga, satuan: "item" }, jumlah);
 
   inputNama.value = "";
   inputHarga.value = "";
@@ -269,10 +273,10 @@ formManual.addEventListener("submit", function (event) {
   inputNama.focus();
 });
 
-// Menghitung kembalian otomatis tiap kali nominal uang diketik
+// Menghitung kembalian secara real-time saat nominal uang diterima diubah
 inputUangBayar.addEventListener("input", updateRingkasanPembayaran);
 
-// Tombol pecahan uang cepat (Uang Pas, 10rb, 20rb, 50rb, 100rb)
+// Mengisi nominal pembayaran cepat lewat tombol pecahan uang
 tombolPecahanList.forEach(function (tombol) {
   tombol.addEventListener("click", function () {
     const nominal = tombol.dataset.nominal;
@@ -285,7 +289,7 @@ tombolPecahanList.forEach(function (tombol) {
   });
 });
 
-// Tombol "Transaksi Baru" untuk membersihkan nota
+// Mengosongkan transaksi untuk memulai layanan pelanggan baru
 btnReset.addEventListener("click", function () {
   daftarNota = [];
   inputUangBayar.value = "";
@@ -293,6 +297,6 @@ btnReset.addEventListener("click", function () {
   renderNota();
 });
 
-// Jalankan pertama kali saat halaman dibuka
+// Inisialisasi tampilan awal
 renderTombolCepat();
 renderNota();

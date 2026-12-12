@@ -1,9 +1,16 @@
-# Kasir Fotokopi Mama
+# CopyDesk POS
 
-Aplikasi web kasir sederhana untuk membantu operasional harian toko fotokopi & ATK:
+Aplikasi web kasir cepat (*Point of Sale*) untuk operasional toko fotokopi, percetakan, dan alat tulis kantor (ATK).
 
-- **Tombol Cepat (80/20):** 8 layanan fotokopi, print, jilid, dan laminating paling umum.
-- **Input Item Manual:** Tambah barang ATK atau item lain tanpa perlu mendaftarkan ratusan barang di awal.
-- **Nota Fleksibel & Hitung Kembalian:** Ketik langsung jumlah lembar, hitung total otomatis, serta tombol pecahan uang cepat.
+**Live Demo:** https://kazetenzo.github.io/copydesk-pos/
 
-Dibangun dengan HTML, CSS, dan JavaScript murni.
+## Fitur Utama (v1.0)
+- **Katalog Layanan Cepat (80/20):** Akses cepat 8 layanan fotokopi, print, jilid, dan laminating lengkap dengan satuan tarif.
+- **Input Item Manual & ATK:** Menangani transaksi produk ATK beragam tanpa perlu menginput ratusan SKU terlebih dahulu.
+- **Kontrol Kuantitas Fleksibel:** Mendukung pengetikan jumlah langsung (misalnya ratusan lembar) maupun tombol tambah/kurang.
+- **Perhitungan Pembayaran Otomatis:** Kalkulasi total tagihan, pecahan uang cepat, serta status kembalian atau kekurangan bayar secara real-time.
+
+## Teknologi
+- HTML5 Semantik
+- CSS3 (Responsive Layout & Design Tokens)
+- Vanilla JavaScript (ES6+)

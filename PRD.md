@@ -1,18 +1,18 @@
-# PRD Ringkas: Kasir Fotokopi Mama (Lapisan 1)
+# PRD Ringkas: CopyDesk POS (Versi 1.0 — Kasir Cepat)
 
-## Masalah yang Diselesaikan
-Saat melayani pelanggan yang membeli campuran layanan (fotokopi, print, jilid, laminating, dan ATK), menghitung total harga dan kembalian secara manual berisiko salah hitung dan lambat saat toko ramai.
+## Latar Belakang Masalah
+Dalam operasional toko fotokopi, percetakan, dan ATK, satu transaksi pelanggan sering mencakup banyak layanan campuran dengan satuan berbeda (lembar cetak, jilid, laminating, serta produk ATK). Perhitungan manual memakai kalkulator rawan salah hitung dan memperlambat antrean saat jam ramai.
 
 ## Target Pengguna
-Pemilik atau penjaga toko fotokopi (Mama), menggunakan HP, iPad, atau laptop.
+Pemilik usaha dan kasir toko fotokopi/percetakan mikro, melalui perangkat mobile, tablet, maupun desktop.
 
-## Fitur Lapisan 1 (Versi Pertama)
-1. **Tombol Cepat (80/20):** 8 layanan utama yang paling sering dipesan tinggal diklik untuk masuk ke nota.
-2. **Input Item Manual / ATK:** Untuk ratusan barang ATK lain tanpa perlu mendaftarkan semuanya di awal (cukup ketik nama singkat, harga, dan jumlah).
-3. **Daftar Nota Fleksibel:** Jumlah lembar/item bisa langsung diketik (misal `120` lembar) atau diubah pakai tombol `+` / `-`, dan subtotal otomatis terhitung.
-4. **Hitung Kembalian & Reset:** Masukkan uang diterima (atau klik tombol uang pas/pecahan umum) untuk langsung melihat kembalian, lalu klik *Transaksi Baru* untuk pelanggan berikutnya.
+## Ruang Lingkup Versi 1.0
+1. **Katalog Layanan Cepat (Prinsip 80/20):** 8 layanan cetak & finishing utama dengan tarif per satuan.
+2. **Input Item Manual & ATK:** Pencatatan produk ATK atau layanan khusus tanpa mewajibkan pendataan ratusan SKU di awal.
+3. **Rincian Transaksi Dinamis:** Penyesuaian kuantitas langsung (ketik angka besar seperti `120` lembar atau gunakan tombol `+` / `-`).
+4. **Kalkulator Pembayaran:** Input uang diterima, pilihan cepat nominal pecahan Rupiah, dan indikator otomatis kembalian atau kekurangan bayar.
 
-## Sengaja Ditunda ke Lapisan Berikutnya
-- Daftar pesanan titipan / antrean (Lapisan 2)
-- Catatan kasbon & rekap pemasukan harian tersimpan (Lapisan 3)
-- Login & pantau jarak jauh secara online (Lapisan 4)
+## Rencana Pengembangan Bertahap
+- **Tahap 2:** Manajemen antrean pesanan titipan (status pengerjaan & pengambilan).
+- **Tahap 3:** Pencatatan piutang/kasbon pelanggan dan ringkasan omzet harian.
+- **Tahap 4:** Sinkronisasi akun, database cloud, dan pemantauan jarak jauh.

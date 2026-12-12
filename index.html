@@ -3,36 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kasir Fotokopi Mama</title>
+  <title>CopyDesk POS — Sistem Kasir Fotokopi, Percetakan &amp; ATK</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="header">
-    <div class="container">
-      <h1>Kasir Fotokopi Mama</h1>
-      <p class="subjudul">Hitung cepat layanan fotokopi, print, jilid, &amp; ATK</p>
+  <header class="navbar">
+    <div class="container navbar-isi">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1>CopyDesk POS</h1>
+          <p class="subjudul">Sistem Kasir Cepat Fotokopi, Percetakan &amp; ATK</p>
+        </div>
+      </div>
+      <span class="badge-versi">Kasir Aktif</span>
     </div>
   </header>
 
   <main class="container layout-utama">
-    <!-- BAGIAN KIRI: Pilihan Layanan & Input Manual -->
+    <!-- BAGIAN KIRI: Katalog Layanan & Input Item Manual -->
     <section class="panel">
       <div class="kartu">
-        <h2>1. Layanan Cepat</h2>
-        <p class="petunjuk">Klik layanan untuk menambah ke nota. Jumlah lembar bisa diubah di nota.</p>
+        <div class="kartu-kepala">
+          <span class="label-seksi">Katalog Layanan</span>
+          <h2>Layanan Cepat</h2>
+          <p class="petunjuk">Pilih layanan utama untuk ditambahkan ke transaksi. Kuantitas dapat diubah langsung di rincian.</p>
+        </div>
         <div id="daftar-tombol-cepat" class="grid-tombol"></div>
       </div>
 
       <div class="kartu">
-        <h2>2. Item Lainnya / ATK Manual</h2>
-        <p class="petunjuk">Untuk barang ATK atau layanan di luar tombol cepat.</p>
+        <div class="kartu-kepala">
+          <span class="label-seksi">Produk Lainnya</span>
+          <h2>Input Item Manual &amp; ATK</h2>
+          <p class="petunjuk">Catat produk ATK atau layanan khusus di luar katalog cepat.</p>
+        </div>
         <form id="form-manual" class="form-manual">
           <div class="grup-input">
-            <label for="input-nama">Nama Barang (opsional)</label>
+            <label for="input-nama">Nama Produk / Layanan <span class="opsional">(opsional)</span></label>
             <input
               type="text"
               id="input-nama"
-              placeholder="Contoh: Map Kancing / Pulpen"
+              placeholder="Contoh: Map Kancing A4 / Materai 10000"
             />
           </div>
 
@@ -44,13 +62,13 @@
                 id="input-harga"
                 min="1"
                 step="50"
-                placeholder="Contoh: 3500"
+                placeholder="3500"
                 required
               />
             </div>
 
             <div class="grup-input">
-              <label for="input-jumlah">Jumlah</label>
+              <label for="input-jumlah">Kuantitas</label>
               <input
                 type="number"
                 id="input-jumlah"
@@ -62,29 +80,41 @@
           </div>
 
           <p id="pesan-error" class="pesan-error" hidden></p>
-          <button type="submit" class="btn-utama">+ Tambah ke Nota</button>
+          <button type="submit" class="btn-utama">+ Tambah ke Transaksi</button>
         </form>
       </div>
     </section>
 
-    <!-- BAGIAN KANAN: Nota & Hitung Kembalian -->
-    <section class="panel">
+    <!-- BAGIAN KANAN: Rincian Transaksi & Pembayaran -->
+    <section class="panel panel-kanan">
       <div class="kartu kartu-nota">
         <div class="nota-header">
-          <h2>3. Nota Pelanggan</h2>
+          <div>
+            <span class="label-seksi">Ringkasan</span>
+            <div class="nota-judul-baris">
+              <h2>Rincian Transaksi</h2>
+              <span id="jumlah-item-badge" class="badge-item">0 item</span>
+            </div>
+          </div>
           <button type="button" id="btn-reset" class="btn-reset">
-            Transaksi Baru
+            Reset Transaksi
           </button>
         </div>
 
-        <p id="nota-kosong" class="nota-kosong">
-          Belum ada item. Klik layanan di sebelah kiri untuk mulai menghitung.
-        </p>
+        <div id="nota-kosong" class="nota-kosong">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <p>Belum ada item dalam transaksi. Pilih layanan di sebelah kiri untuk memulai.</p>
+        </div>
 
         <ul id="daftar-nota" class="daftar-nota"></ul>
 
         <div class="ringkasan-total">
-          <span>Total Bayar</span>
+          <span>Total Tagihan</span>
           <strong id="total-bayar">Rp 0</strong>
         </div>
 
@@ -96,25 +126,31 @@
               id="input-uang-bayar"
               min="0"
               step="500"
-              placeholder="Masukkan nominal uang pelanggan"
+              placeholder="Masukkan nominal pembayaran"
             />
           </div>
 
           <div class="grup-pecahan">
             <button type="button" class="btn-pecahan" data-nominal="pas">Uang Pas</button>
-            <button type="button" class="btn-pecahan" data-nominal="10000">10 rb</button>
-            <button type="button" class="btn-pecahan" data-nominal="20000">20 rb</button>
-            <button type="button" class="btn-pecahan" data-nominal="50000">50 rb</button>
-            <button type="button" class="btn-pecahan" data-nominal="100000">100 rb</button>
+            <button type="button" class="btn-pecahan" data-nominal="10000">Rp 10.000</button>
+            <button type="button" class="btn-pecahan" data-nominal="20000">Rp 20.000</button>
+            <button type="button" class="btn-pecahan" data-nominal="50000">Rp 50.000</button>
+            <button type="button" class="btn-pecahan" data-nominal="100000">Rp 100.000</button>
           </div>
 
           <div id="info-kembalian" class="info-kembalian netral">
-            Belum ada item di nota.
+            Tambahkan layanan atau item untuk memulai perhitungan.
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>CopyDesk POS — Versi 1.0 (Kasir Cepat)</span>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

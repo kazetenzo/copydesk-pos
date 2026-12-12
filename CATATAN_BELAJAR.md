@@ -1,21 +1,17 @@
-# Catatan Belajar: Kasir Fotokopi Mama
+# Catatan Belajar: CopyDesk POS
 
-Gunakan catatan ini setelah aplikasi jalan di Chrome untuk mencatat apa yang sudah kamu pahami dengan bahasamu sendiri.
-
-## Cara Membuka Aplikasi
-Buka file `index.html` dengan Google Chrome (klik dua kali file-nya, atau seret ke jendela Chrome).
+Gunakan catatan ini setelah aplikasi dijalankan untuk merangkum pemahaman Anda dengan bahasa sendiri.
 
 ## Pembagian Tugas 3 File Utama
-- `index.html` -> Kerangka dan isi layar (tulisan, kotak ketik, tombol).
-- `style.css` -> Tampilan (warna, ukuran tombol, kerapian posisi di layar HP & laptop).
-- `app.js` -> Otak aplikasi (menghitung total, menambah/menghapus nota, menghitung kembalian).
+- `index.html` -> Struktur dan konten layar (navbar, katalog layanan, form manual, rincian transaksi).
+- `style.css` -> Desain antarmuka (warna, tipografi, tata letak responsif mobile-first & desktop 2 kolom).
+- `app.js` -> Logika aplikasi (pengelolaan daftar transaksi, perhitungan subtotal/total, dan status kembalian).
 
 ---
 
 ## Log Bedah Kode Saya
-*(Isi setelah kamu mencoba klik-klik aplikasinya dan melihat isi kodenya)*
 
-### Sesi 1 — Lapisan 1 (Kasir Cepat)
+### Sesi 1 — Versi 1.0 (Kasir Cepat)
 - **Hal yang paling baru buat saya:** 
 - **Bagian kode yang sudah saya pahami:** 
 - **1 perubahan kecil yang saya coba ubah sendiri:** 
