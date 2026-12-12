@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir Fotokopi Mama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Kasir Fotokopi Mama</h1>
+      <p class="subjudul">Hitung cepat layanan fotokopi, print, jilid, &amp; ATK</p>
+    </div>
+  </header>
+
+  <main class="container layout-utama">
+    <!-- BAGIAN KIRI: Pilihan Layanan & Input Manual -->
+    <section class="panel">
+      <div class="kartu">
+        <h2>1. Layanan Cepat</h2>
+        <p class="petunjuk">Klik layanan untuk menambah ke nota. Jumlah lembar bisa diubah di nota.</p>
+        <div id="daftar-tombol-cepat" class="grid-tombol"></div>
+      </div>
+
+      <div class="kartu">
+        <h2>2. Item Lainnya / ATK Manual</h2>
+        <p class="petunjuk">Untuk barang ATK atau layanan di luar tombol cepat.</p>
+        <form id="form-manual" class="form-manual">
+          <div class="grup-input">
+            <label for="input-nama">Nama Barang (opsional)</label>
+            <input
+              type="text"
+              id="input-nama"
+              placeholder="Contoh: Map Kancing / Pulpen"
+            />
+          </div>
+
+          <div class="baris-dua-kolom">
+            <div class="grup-input">
+              <label for="input-harga">Harga Satuan (Rp)</label>
+              <input
+                type="number"
+                id="input-harga"
+                min="1"
+                step="50"
+                placeholder="Contoh: 3500"
+                required
+              />
+            </div>
+
+            <div class="grup-input">
+              <label for="input-jumlah">Jumlah</label>
+              <input
+                type="number"
+                id="input-jumlah"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+
+          <p id="pesan-error" class="pesan-error" hidden></p>
+          <button type="submit" class="btn-utama">+ Tambah ke Nota</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- BAGIAN KANAN: Nota & Hitung Kembalian -->
+    <section class="panel">
+      <div class="kartu kartu-nota">
+        <div class="nota-header">
+          <h2>3. Nota Pelanggan</h2>
+          <button type="button" id="btn-reset" class="btn-reset">
+            Transaksi Baru
+          </button>
+        </div>
+
+        <p id="nota-kosong" class="nota-kosong">
+          Belum ada item. Klik layanan di sebelah kiri untuk mulai menghitung.
+        </p>
+
+        <ul id="daftar-nota" class="daftar-nota"></ul>
+
+        <div class="ringkasan-total">
+          <span>Total Bayar</span>
+          <strong id="total-bayar">Rp 0</strong>
+        </div>
+
+        <div class="bagian-bayar">
+          <div class="grup-input">
+            <label for="input-uang-bayar">Uang Diterima (Rp)</label>
+            <input
+              type="number"
+              id="input-uang-bayar"
+              min="0"
+              step="500"
+              placeholder="Masukkan nominal uang pelanggan"
+            />
+          </div>
+
+          <div class="grup-pecahan">
+            <button type="button" class="btn-pecahan" data-nominal="pas">Uang Pas</button>
+            <button type="button" class="btn-pecahan" data-nominal="10000">10 rb</button>
+            <button type="button" class="btn-pecahan" data-nominal="20000">20 rb</button>
+            <button type="button" class="btn-pecahan" data-nominal="50000">50 rb</button>
+            <button type="button" class="btn-pecahan" data-nominal="100000">100 rb</button>
+          </div>
+
+          <div id="info-kembalian" class="info-kembalian netral">
+            Belum ada item di nota.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

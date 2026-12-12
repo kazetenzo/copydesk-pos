@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  padding: 20px 0;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.subjudul {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+/* Mobile-first: 1 kolom di HP, lalu 2 kolom di layar lebar */
+.layout-utama {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .layout-utama {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kartu {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.kartu h2 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.petunjuk {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+/* Grid tombol layanan cepat */
+.grid-tombol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.btn-layanan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background-color: #f9fafb;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-layanan:hover {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.btn-layanan:active {
+  transform: scale(0.98);
+}
+
+.btn-layanan .nama {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.btn-layanan .harga {
+  font-size: 0.85rem;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+/* Form input manual */
+.form-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.baris-dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 10px;
+}
+
+.grup-input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.grup-input label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.grup-input input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.grup-input input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.pesan-error {
+  color: #b91c1c;
+  background-color: #fee2e2;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.btn-utama {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-utama:hover {
+  background-color: #1e40af;
+}
+
+/* Bagian Nota */
+.nota-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.btn-reset {
+  padding: 7px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background-color: #f3f4f6;
+}
+
+.nota-kosong {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px 10px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.daftar-nota {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.item-nota {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-nota-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.item-nota-nama {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.item-nota-satuan {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.btn-hapus {
+  border: none;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.item-nota-bawah {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.kontrol-jumlah {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-qty {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input-qty {
+  width: 68px;
+  padding: 5px 6px;
+  text-align: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.item-subtotal {
+  font-weight: 700;
+  color: #111827;
+  font-size: 0.98rem;
+}
+
+/* Total & Pembayaran */
+.ringkasan-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 2px dashed #e5e7eb;
+  border-bottom: 2px dashed #e5e7eb;
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+}
+
+.ringkasan-total strong {
+  font-size: 1.35rem;
+  color: #1d4ed8;
+}
+
+.bagian-bayar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grup-pecahan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-pecahan {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-pecahan:hover {
+  background-color: #e2e8f0;
+}
+
+.info-kembalian {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.info-kembalian.netral {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.info-kembalian.cukup {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.info-kembalian.kurang {
+  background-color: #fef3c7;
+  color: #92400e;
+}
