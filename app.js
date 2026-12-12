@@ -1,20 +1,59 @@
-// 1. Katalog layanan utama beserta tarif dasar per satuan
+// 1. Katalog lengkap layanan fotokopi, percetakan, jilid, scan, & ATK (tarif dasar contoh)
+const LABEL_KATEGORI = {
+  cetak: "Fotokopi & Print",
+  finishing: "Jilid & Scan",
+  atk: "ATK",
+};
+
 const LAYANAN_CEPAT = [
-  { id: "fc-hp", nama: "Fotokopi H/P (1 Sisi)", harga: 300, satuan: "lembar" },
-  { id: "fc-bb", nama: "Fotokopi Bolak-Balik", harga: 500, satuan: "lembar" },
-  { id: "print-hp", nama: "Print Hitam Putih", harga: 500, satuan: "lembar" },
-  { id: "print-warna", nama: "Print Warna", harga: 1500, satuan: "lembar" },
-  { id: "print-full", nama: "Print Full Warna", harga: 3000, satuan: "lembar" },
-  { id: "jilid-lakban", nama: "Jilid Lakban", harga: 5000, satuan: "jilid" },
-  { id: "jilid-spiral", nama: "Jilid Spiral", harga: 15000, satuan: "jilid" },
-  { id: "laminating", nama: "Laminating", harga: 4000, satuan: "lembar" },
+  // Kategori: Fotokopi & Print
+  { id: "fc-hp", nama: "Fotokopi H/P A4/F4 (1 Sisi)", harga: 300, satuan: "lembar", kategori: "cetak" },
+  { id: "fc-bb", nama: "Fotokopi H/P Bolak-Balik", harga: 500, satuan: "lembar", kategori: "cetak" },
+  { id: "fc-warna", nama: "Fotokopi Warna", harga: 1500, satuan: "lembar", kategori: "cetak" },
+  { id: "fc-ktp", nama: "Fotokopi KTP / KK", harga: 1000, satuan: "lembar", kategori: "cetak" },
+  { id: "print-hp", nama: "Print Hitam Putih A4/F4", harga: 500, satuan: "lembar", kategori: "cetak" },
+  { id: "print-warna", nama: "Print Warna (Teks/Grafik)", harga: 1500, satuan: "lembar", kategori: "cetak" },
+  { id: "print-full", nama: "Print Full Warna / Foto", harga: 3500, satuan: "lembar", kategori: "cetak" },
+  { id: "print-tebal", nama: "Print Kertas Tebal / Art Paper", harga: 5000, satuan: "lembar", kategori: "cetak" },
+  { id: "cetak-a3-hp", nama: "Cetak A3 Hitam Putih", harga: 3000, satuan: "lembar", kategori: "cetak" },
+  { id: "cetak-a3-warna", nama: "Cetak A3 Warna", harga: 7000, satuan: "lembar", kategori: "cetak" },
+
+  // Kategori: Jilid, Laminating & Scan
+  { id: "jilid-lakban-tipis", nama: "Jilid Lakban Tipis", harga: 4000, satuan: "jilid", kategori: "finishing" },
+  { id: "jilid-lakban-tebal", nama: "Jilid Lakban Tebal", harga: 6000, satuan: "jilid", kategori: "finishing" },
+  { id: "jilid-spiral-plastik", nama: "Jilid Spiral Plastik", harga: 12000, satuan: "jilid", kategori: "finishing" },
+  { id: "jilid-spiral-kawat", nama: "Jilid Spiral Kawat", harga: 18000, satuan: "jilid", kategori: "finishing" },
+  { id: "jilid-softcover", nama: "Jilid Softcover", harga: 20000, satuan: "jilid", kategori: "finishing" },
+  { id: "jilid-hardcover", nama: "Jilid Hardcover Skripsi", harga: 40000, satuan: "jilid", kategori: "finishing" },
+  { id: "laminating-a4", nama: "Laminating A4 / F4", harga: 4000, satuan: "lembar", kategori: "finishing" },
+  { id: "laminating-ktp", nama: "Laminating KTP / Kartu", harga: 3000, satuan: "pcs", kategori: "finishing" },
+  { id: "scan-dokumen", nama: "Scan Dokumen (PDF/JPG)", harga: 2000, satuan: "lembar", kategori: "finishing" },
+
+  // Kategori: ATK & Perlengkapan
+  { id: "atk-map-kancing", nama: "Map Plastik Kancing", harga: 4000, satuan: "pcs", kategori: "atk" },
+  { id: "atk-map-snelhecter", nama: "Map Snelhecter", harga: 3500, satuan: "pcs", kategori: "atk" },
+  { id: "atk-map-kertas", nama: "Map Kertas Biasa", harga: 1500, satuan: "pcs", kategori: "atk" },
+  { id: "atk-pulpen", nama: "Pulpen Standar", harga: 3000, satuan: "pcs", kategori: "atk" },
+  { id: "atk-amplop", nama: "Amplop Putih / Coklat", harga: 1500, satuan: "pcs", kategori: "atk" },
+  { id: "atk-materai", nama: "Materai 10.000", harga: 12000, satuan: "pcs", kategori: "atk" },
+  { id: "atk-lakban", nama: "Lakban Bening / Hitam", harga: 12000, satuan: "pcs", kategori: "atk" },
+  { id: "atk-kertas-eceran", nama: "Kertas HVS A4/F4 Eceran", harga: 500, satuan: "lembar", kategori: "atk" },
+  { id: "atk-isi-staples", nama: "Isi Staples / Paper Clip", harga: 4000, satuan: "kotak", kategori: "atk" },
 ];
 
-// 2. State daftar item pada transaksi yang sedang berjalan
+// 2. State transaksi & filter katalog
 let daftarNota = [];
+let kategoriAktif = "semua";
+let kataKunciCari = "";
 
 // 3. Referensi elemen HTML utama
 const wadahTombolCepat = document.getElementById("daftar-tombol-cepat");
+const inputCari = document.getElementById("input-cari");
+const btnHapusCari = document.getElementById("btn-hapus-cari");
+const tombolKategoriList = document.querySelectorAll(".tab-kategori");
+const infoJumlahKatalog = document.getElementById("info-jumlah-katalog");
+const katalogKosongEl = document.getElementById("katalog-kosong");
+
 const formManual = document.getElementById("form-manual");
 const inputNama = document.getElementById("input-nama");
 const inputHarga = document.getElementById("input-harga");
@@ -44,14 +83,46 @@ function hitungTotalNota() {
   return total;
 }
 
-// Menampilkan tombol katalog layanan cepat ke layar
+// Menyaring daftar katalog berdasarkan kategori aktif dan kata kunci pencarian
+function ambilKatalogTersaring() {
+  const kataKunci = kataKunciCari.trim().toLowerCase();
+
+  return LAYANAN_CEPAT.filter(function (produk) {
+    const cocokKategori =
+      kategoriAktif === "semua" || produk.kategori === kategoriAktif;
+    const labelKat = (LABEL_KATEGORI[produk.kategori] || "").toLowerCase();
+    const cocokCari =
+      kataKunci === "" ||
+      produk.nama.toLowerCase().includes(kataKunci) ||
+      labelKat.includes(kataKunci);
+
+    return cocokKategori && cocokCari;
+  });
+}
+
+// Menampilkan tombol katalog yang sudah disaring ke layar
 function renderTombolCepat() {
+  const produkTersaring = ambilKatalogTersaring();
   wadahTombolCepat.innerHTML = "";
 
-  for (const layanan of LAYANAN_CEPAT) {
+  if (kataKunciCari.trim() !== "") {
+    infoJumlahKatalog.textContent =
+      "Menampilkan " + produkTersaring.length + ' hasil untuk "' + kataKunciCari.trim() + '"';
+  } else {
+    infoJumlahKatalog.textContent =
+      "Menampilkan " + produkTersaring.length + " dari " + LAYANAN_CEPAT.length + " produk";
+  }
+
+  katalogKosongEl.hidden = produkTersaring.length > 0;
+
+  for (const layanan of produkTersaring) {
     const tombol = document.createElement("button");
     tombol.type = "button";
     tombol.className = "btn-layanan";
+
+    const tagKategori = document.createElement("span");
+    tagKategori.className = "tag-kategori";
+    tagKategori.textContent = LABEL_KATEGORI[layanan.kategori] || "Layanan";
 
     const teksNama = document.createElement("span");
     teksNama.className = "nama";
@@ -61,6 +132,7 @@ function renderTombolCepat() {
     teksHarga.className = "harga";
     teksHarga.textContent = formatRupiah(layanan.harga) + " / " + layanan.satuan;
 
+    tombol.appendChild(tagKategori);
     tombol.appendChild(teksNama);
     tombol.appendChild(teksHarga);
 
@@ -249,6 +321,34 @@ function updateRingkasanPembayaran() {
     infoKembalianEl.textContent = "Kekurangan Bayar: " + formatRupiah(Math.abs(selisih));
   }
 }
+
+// Pencarian produk secara real-time saat mengetik
+inputCari.addEventListener("input", function () {
+  kataKunciCari = inputCari.value;
+  btnHapusCari.hidden = kataKunciCari.trim() === "";
+  renderTombolCepat();
+});
+
+// Tombol hapus cepat di kotak pencarian
+btnHapusCari.addEventListener("click", function () {
+  kataKunciCari = "";
+  inputCari.value = "";
+  btnHapusCari.hidden = true;
+  inputCari.focus();
+  renderTombolCepat();
+});
+
+// Filter tab kategori
+tombolKategoriList.forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    tombolKategoriList.forEach(function (t) {
+      t.classList.remove("aktif");
+    });
+    tab.classList.add("aktif");
+    kategoriAktif = tab.dataset.kategori;
+    renderTombolCepat();
+  });
+});
 
 // Menangani penambahan item manual / produk ATK
 formManual.addEventListener("submit", function (event) {

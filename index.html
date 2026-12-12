@@ -32,10 +32,41 @@
       <div class="kartu">
         <div class="kartu-kepala">
           <span class="label-seksi">Katalog Layanan</span>
-          <h2>Layanan Cepat</h2>
-          <p class="petunjuk">Pilih layanan utama untuk ditambahkan ke transaksi. Kuantitas dapat diubah langsung di rincian.</p>
+          <h2>Layanan &amp; Produk Cepat</h2>
+          <p class="petunjuk">Cari produk, saring kategori, lalu klik untuk masuk ke rincian transaksi.</p>
         </div>
-        <div id="daftar-tombol-cepat" class="grid-tombol"></div>
+
+        <div class="kontrol-katalog">
+          <div class="kotak-cari">
+            <svg class="ikon-cari" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="input-cari"
+              placeholder="Cari layanan atau ATK (contoh: jilid, warna, map)..."
+              autocomplete="off"
+            />
+            <button type="button" id="btn-hapus-cari" class="btn-hapus-cari" aria-label="Hapus pencarian" hidden>×</button>
+          </div>
+
+          <div id="filter-kategori" class="grup-kategori" role="tablist" aria-label="Kategori produk">
+            <button type="button" class="tab-kategori aktif" data-kategori="semua">Semua</button>
+            <button type="button" class="tab-kategori" data-kategori="cetak">Fotokopi &amp; Print</button>
+            <button type="button" class="tab-kategori" data-kategori="finishing">Jilid &amp; Scan</button>
+            <button type="button" class="tab-kategori" data-kategori="atk">ATK</button>
+          </div>
+
+          <p id="info-jumlah-katalog" class="info-katalog"></p>
+        </div>
+
+        <div class="grid-tombol-wrap">
+          <div id="daftar-tombol-cepat" class="grid-tombol"></div>
+          <p id="katalog-kosong" class="katalog-kosong" hidden>
+            Produk tidak ditemukan di katalog. Silakan tambahkan lewat form <strong>Input Item Manual &amp; ATK</strong> di bawah.
+          </p>
+        </div>
       </div>
 
       <div class="kartu">
@@ -148,7 +179,7 @@
 
   <footer class="footer">
     <div class="container">
-      <span>CopyDesk POS — Versi 1.0 (Kasir Cepat)</span>
+      <span>CopyDesk POS — Versi 1.1 (Katalog &amp; Pencarian)</span>
     </div>
   </footer>
 
